@@ -25,7 +25,7 @@
 21. [Project Structure & Usage](#project-structure--usage)
 22. [References](#references)
 
----
+
 
 ## Abstract
 
@@ -33,7 +33,7 @@ This repository provides a self-contained implementation of the **Restricted Bol
 
 All figures below were generated from the interactive notebook using **UCI Handwritten Digits** — 1,797 binarised $8 \times 8$ images ($n_v = 64$) across 10 digit classes, with $n_h = 100$ hidden units, trained for 100 epochs with CD-1, $\eta = 0.01$, and seed $= 42$.
 
----
+
 
 ## 1. Model Definition & Energy Function
 
@@ -78,7 +78,7 @@ where $\sigma(x) = 1/(1 + e^{-x})$ is the logistic sigmoid. This enables efficie
   <img src="figures/01_digit_data.png" width="80%" />
 </p>
 
----
+
 
 ## 2. Training: Contrastive Divergence
 
@@ -109,7 +109,7 @@ Training includes:
   <img src="figures/02_training_curves.png" width="85%" />
 </p>
 
----
+
 
 ## 3. Dataset: UCI Handwritten Digits
 
@@ -123,7 +123,7 @@ $$
 
 This yields $n_v = 64$ binary visible units per image, with an 80/20 train/test split.
 
----
+
 
 ## 4. Weight Matrix & Receptive Fields
 
@@ -137,7 +137,7 @@ Column $j$ of the weight matrix $W$ — the **receptive field** of hidden unit $
   <img src="figures/04_receptive_fields.png" width="60%" />
 </p>
 
----
+
 
 ## 5. Reconstruction Quality
 
@@ -153,7 +153,7 @@ We evaluate reconstruction on one example from each digit class (test set).
   <img src="figures/05_reconstruction.png" width="85%" />
 </p>
 
----
+
 
 ## 6. Generative Sampling
 
@@ -163,7 +163,7 @@ New samples are drawn from $p(\mathbf{v})$ by running a Gibbs chain for $T = 200
   <img src="figures/06_generated_samples.png" width="85%" />
 </p>
 
----
+
 
 ## 7. Gibbs Chain Dynamics
 
@@ -173,7 +173,7 @@ The filmstrip below shows the visible state $\mathbf{v}^{(t)}$ at selected time 
   <img src="figures/07_gibbs_chain.png" width="85%" />
 </p>
 
----
+
 
 ## 8. Free Energy Landscape
 
@@ -189,7 +189,7 @@ A well-trained model produces a clear separation in the free energy histogram be
   <img src="figures/08_free_energy_histogram.png" width="60%" />
 </p>
 
----
+
 
 ## 9. Hidden Unit Activation Analysis
 
@@ -205,11 +205,11 @@ We also examine class-conditional hidden activation profiles to identify which u
   <img src="figures/09_hidden_activations.png" width="60%" />
 </p>
 
----
+
 
 ## 10. CD-$k$ Comparison
 
-| CD-$k$ | Gradient quality | Computational cost | Practical use |
+| CD-k | Gradient quality | Computational cost | Practical use |
 |---|---|---|---|
 | CD-1 | Biased but low-variance | Cheapest | Default for most tasks |
 | CD-3 | Less biased | 3× cost | Moderate improvement |
@@ -220,7 +220,7 @@ We also examine class-conditional hidden activation profiles to identify which u
   <img src="figures/10_cd_k_comparison.png" width="60%" />
 </p>
 
----
+
 
 ## 11. Per-Class Free Energy Analysis
 
@@ -234,19 +234,19 @@ $$
   <img src="figures/11_per_class_free_energy.png" width="75%" />
 </p>
 
----
+
 
 ## 12. Reconstruction from Noisy Input
 
 A key capability of RBMs is **denoising**: given a corrupted input $\tilde{\mathbf{v}}$, the model can recover the clean pattern through its learned energy landscape. Corruption is applied by randomly flipping a fraction of bits.
 
-We evaluate reconstruction quality at noise levels $p \in \{10\%, 20\%, 30\%, 40\%\}$ across all ten digit classes.
+We evaluate reconstruction quality at noise levels $p = 10\%, 20\%, 30\%, 40\%$ across all ten digit classes.
 
 <p align="center">
   <img src="figures/12_noisy_reconstruction.png" width="80%" />
 </p>
 
----
+
 
 ## 13. Hidden Unit Scaling
 
@@ -256,7 +256,7 @@ The number of hidden units $n_h$ controls the model's capacity. With too few hid
   <img src="figures/13_hidden_unit_scaling.png" width="80%" />
 </p>
 
----
+
 
 ## 14. Learning Rate Sensitivity
 
@@ -269,7 +269,7 @@ The learning rate $\eta$ balances convergence speed against stability:
   <img src="figures/14_learning_rate_comparison.png" width="60%" />
 </p>
 
----
+
 
 ## 15. Class-Conditional Generation
 
@@ -283,7 +283,7 @@ Although an RBM is an unsupervised model, we can examine class-conditional behav
   <img src="figures/16_class_seeded_generation.png" width="70%" />
 </p>
 
----
+
 
 ## 16. Hidden Representation Geometry
 
@@ -293,7 +293,7 @@ The hidden layer $\mathbf{h} = P(\mathbf{h}|\mathbf{v})$ maps each $n_v$-dimensi
   <img src="figures/17_hidden_representation_geometry.png" width="85%" />
 </p>
 
----
+
 
 ## 17. Mixing Diagnostics
 
@@ -309,7 +309,7 @@ Fast ACF decay → good mixing → independent samples in fewer Gibbs steps.
   <img src="figures/18_autocorrelation.png" width="60%" />
 </p>
 
----
+
 
 ## 18. Fantasy Particles
 
@@ -319,7 +319,7 @@ Persistent Gibbs chains reveal what the model "dreams" — the digit configurati
   <img src="figures/19_fantasy_particles.png" width="80%" />
 </p>
 
----
+
 
 ## 19. Temperature-Scaled Sampling
 
@@ -339,7 +339,7 @@ $$
   <img src="figures/20_temperature_sampling.png" width="75%" />
 </p>
 
----
+
 
 ## Project Structure & Usage
 
@@ -411,7 +411,7 @@ analyzer = EnergyAnalyzer(rbm)
 fe = rbm.free_energy(data)
 ```
 
----
+
 
 ## References
 
